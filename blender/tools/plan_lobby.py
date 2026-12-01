@@ -181,12 +181,25 @@ for gy in range(0, H, 36):
 poly(REAR, NAVY)
 poly([(A[0] + (r_[0] - A[0]) * 0.97 + 0.0, A[1] + (r_[1] - A[1]) * 0.97) for r_ in REAR], '#eceef2')
 _c = (sum(p_[0] for p_ in REAR) / 4, sum(p_[1] for p_ in REAR) / 4)
-text(_c[0], _c[1], 'Một phòng kín', 17, True, fill='#36445e')
-text(_c[0], _c[1] + 0.9, '(≈ 155 m²)', 13, fill='#6a768d')
+text(_c[0] + 0.0, _c[1] + 1.4, 'Một phòng kín', 17, True, fill='#36445e')
+text(_c[0], _c[1] + 2.3, 'sảnh thang máy, cầu thang', 13, fill='#6a768d')
+# cau thang chu U sat tuong ngoai (len sanh tang 2), tinh trong khung u (theo oE), v (theo oW)
+_sq = lambda u, v: (A[0] + oE[0] * u + oW[0] * v, A[1] + oE[1] * u + oW[1] * v)
+_u0, _u1, _v0, _v1 = WB - 2.9, WB - 0.3, 2.0, 8.6
+_um = (_u0 + _u1) / 2
+poly([_sq(_u0, _v0), _sq(_u1, _v0), _sq(_u1, _v1), _sq(_u0, _v1)], '#fafafa', '#8b93a3', 1.2)
+for _j in range(1, 12):
+    _v = _v0 + (_v1 - 1.2 - _v0) * _j / 12
+    line(_sq(_u0, _v), _sq(_u1, _v), '#9aa3b3', 1)
+line(_sq(_um, _v0), _sq(_um, _v1 - 1.2), NAVY, 2)
+line(_sq((_um + _u1) / 2, _v0 + 0.3), _sq((_um + _u1) / 2, _v1 - 1.5), '#2a6fbf', 1.5)
+line(_sq((_u0 + _um) / 2, _v1 - 1.5), _sq((_u0 + _um) / 2, _v0 + 0.3), '#2a6fbf', 1.5)
+text(*_sq(_u0 - 1.6, 5.6), 'Cầu thang chữ U', 13, True)
+text(*_sq(_u0 - 1.6, 4.8), '(lên sảnh tầng 2)', 12, fill='#6a768d')
 # cua sau tren canh ngoai phia dong
 _a, _b = REAR[1], REAR[2]
 _u = norm(sub(_b, _a))
-_m = add(_a, _u, WB * 0.5)
+_m = add(_a, _u, (WB - 0.3 + 8.6) / 2)          # cuoi ngach canh cau thang
 poly([add(_m, _u, -0.9), add(_m, _u, 0.9), add(add(_m, _u, 0.9), oW, -0.45), add(add(_m, _u, -0.9), oW, -0.45)], '#eceef2')
 add_svg(f'<path d="M {X(*add(_m, _u, -0.9)):.1f},{Y(*add(_m, _u, -0.9)):.1f} A {1.8 * S:.1f} {1.8 * S:.1f} 0 0 1 {X(*add(add(_m, _u, -0.9), oW, 1.8)):.1f},{Y(*add(add(_m, _u, -0.9), oW, 1.8)):.1f}" fill="none" stroke="#7a8aa5" stroke-width="1" stroke-dasharray="4 3"/>')
 _t = add(_m, oE, 0)
@@ -197,8 +210,8 @@ text(*add(_arrow_from, (-oW[0], -oW[1]), 1.0), 'Cửa sau', 16, True, fill='#2a6
 # ---------------- hai khoi: lop hoc, thang may, cau thang ----------------
 CORR = 3.0
 BAYS = {
-    'E': [('stair', 0.6, 8.3, 'Cầu thang thẳng 2 hướng'), ('lift', 8.5, 12.4, 'Thang máy 1–2'),
-          ('room', 12.6, 16.2, 'Lớp học 102'), ('room', 16.4, 24.2, 'Lớp học 103'), ('room', 24.4, 32.1, 'Lớp học 104')],
+    'E': [('lift', 0.6, 8.3, 'Thang máy 1–2'), ('room', 8.5, 16.2, 'Lớp học 102'),
+          ('room', 16.4, 24.2, 'Lớp học 103'), ('room', 24.4, 32.1, 'Lớp học 104')],
     'W': [('lift', 0.6, 7.5, 'Thang máy 3–4'), ('room', 7.7, 14.6, 'Lớp học 106'),
           ('room', 14.8, 21.7, 'Lớp học 107'), ('room', 21.9, 28.9, 'Lớp học 108')],
 }
@@ -219,36 +232,17 @@ for k_ in 'EW':
             line(bp(k_, sm - 0.65, CORR + 0.1), bp(k_, sm - 0.65 + 0.2, CORR + 1.1), '#3a78c2', 2)
             c_ = bp(k_, sm, (q0 + q1) / 2)
             text(c_[0], c_[1], lab, 14, True, rot=ang_s)
-        elif kind == 'lift':
+        else:                                                          # thang may: cua quay ra phong kin sau
             poly([bp(k_, s0, q0), bp(k_, s1, q0), bp(k_, s1, q1), bp(k_, s0, q1)], '#e7e9ee', NAVY, 1.5)
-            for j_, (a1, a2) in enumerate(((s0 + 0.2, sm - 0.1), (sm + 0.1, s1 - 0.2))):
-                poly([bp(k_, a1, q0 + 0.1), bp(k_, a2, q0 + 0.1), bp(k_, a2, q0 + 2.3), bp(k_, a1, q0 + 2.3)], '#d9dce2', '#8b93a3', 1.2)
-                line(bp(k_, a1, q0 + 0.1), bp(k_, a2, q0 + 2.3), '#8b93a3', 1)
-                line(bp(k_, a1, q0 + 2.3), bp(k_, a2, q0 + 0.1), '#8b93a3', 1)
-            poly([bp(k_, sm - 0.8, CORR - 0.02), bp(k_, sm + 0.8, CORR - 0.02), bp(k_, sm + 0.8, CORR + 0.22), bp(k_, sm - 0.8, CORR + 0.22)], CREAM)
-            c_ = bp(k_, sm, (q0 + q1) / 2 + 1.5)
-            text(c_[0], c_[1], lab, 14, True, rot=ang_s)
-        else:                                                          # cau thang thang, chia 2 huong
-            poly([bp(k_, s0, q0), bp(k_, s1, q0), bp(k_, s1, q1), bp(k_, s0, q1)], '#f4f5f7', NAVY, 1.5)
-            poly([bp(k_, sm - 0.8, CORR - 0.02), bp(k_, sm + 0.8, CORR - 0.02), bp(k_, sm + 0.8, CORR + 0.22), bp(k_, sm - 0.8, CORR + 0.22)], CREAM)
-
-            def flight(sa, sb, qa, qb, along_q):
-                poly([bp(k_, sa, qa), bp(k_, sb, qa), bp(k_, sb, qb), bp(k_, sa, qb)], '#fafafa', '#8b93a3', 1.2)
-                n_st = 13
-                for j_ in range(1, n_st):
-                    t_ = j_ / n_st
-                    if along_q:
-                        line(bp(k_, sa, qa + (qb - qa) * t_), bp(k_, sb, qa + (qb - qa) * t_), '#9aa3b3', 1)
-                    else:
-                        line(bp(k_, sa + (sb - sa) * t_, qa), bp(k_, sa + (sb - sa) * t_, qb), '#9aa3b3', 1)
-            q_land = q0 + 3.6
-            flight(sm - 1.1, sm + 1.1, q0 + 0.6, q_land, True)                    # vế thẳng đi lên
-            poly([bp(k_, sm - 1.1, q_land), bp(k_, sm + 1.1, q_land), bp(k_, sm + 1.1, q_land + 1.6), bp(k_, sm - 1.1, q_land + 1.6)], '#eceef2', '#8b93a3', 1.2)
-            flight(sm - 1.1 - 2.8, sm - 1.1, q_land, q_land + 1.6, False)         # hai vế rẽ trái / phải
-            flight(sm + 1.1, sm + 1.1 + 2.8, q_land, q_land + 1.6, False)
-            c_ = bp(k_, sm, q1 - 0.9)
-            text(c_[0], c_[1], 'Cầu thang', 13, True, rot=ang_s)
-            text(*bp(k_, sm, q1 - 0.3), 'thẳng 2 hướng', 12, rot=ang_s)
+            for b0, b1 in ((q0 + 0.6, q0 + 2.8), (q0 + 3.2, q0 + 5.4)):
+                poly([bp(k_, 0.6, b0), bp(k_, 2.8, b0), bp(k_, 2.8, b1), bp(k_, 0.6, b1)], '#d9dce2', '#8b93a3', 1.2)
+                line(bp(k_, 0.6, b0), bp(k_, 2.8, b1), '#8b93a3', 1)
+                line(bp(k_, 0.6, b1), bp(k_, 2.8, b0), '#8b93a3', 1)
+                m_ = (b0 + b1) / 2
+                poly([bp(k_, -0.02, m_ - 0.55), bp(k_, 0.32, m_ - 0.55), bp(k_, 0.32, m_ + 0.55), bp(k_, -0.02, m_ + 0.55)], CREAM)
+            c_ = bp(k_, 5.2, q0 + 3.0)
+            text(c_[0], c_[1], lab, 13, True, rot=ang_s)
+    poly([bp(k_, -0.02, 0), bp(k_, 0.32, 0), bp(k_, 0.32, CORR), bp(k_, -0.02, CORR)], CREAM)   # dau hanh lang thong phong sau
     cc = bp(k_, L_ - 3.2, CORR / 2 + 0.05)
     text(cc[0], cc[1], 'Hành lang', 12, fill='#7a6a3a', rot=ang_s)
 text(*bp('E', LB['E'] * 0.5, WB + 1.3), 'Khối cánh Đông', 14, True, fill='#36445e', rot=0)
@@ -399,9 +393,9 @@ add_svg(f'<rect x="330" y="{YB}" width="560" height="240" rx="8" fill="#f3f5f9" 
 add_svg(f'<text x="350" y="{YB + 32}" font-size="19" font-weight="700" fill="#1f2d44">Danh sách khu vực</text>')
 rows = (('Sảnh', 'Không gian chung, đón khách'), ('Cửa vào chính', 'Cửa kính 4 cánh, mái đón xe'),
         ('Quầy lễ tân', 'Hõm phía sau, tường logo HUST'), ('Ghế bê tông', 'Ghế V trắng sát tường kính'),
-        ('Thang máy 1–2', 'Cánh Đông, cạnh hành lang'), ('Thang máy 3–4', 'Cánh Tây, sát sảnh'),
-        ('Cầu thang thẳng 2 hướng', 'Cánh Đông, sát sảnh'), ('Lớp học', '102–104 (Đông), 106–108 (Tây)'),
-        ('Một phòng kín', 'Phía sau đỉnh quạt, có cửa sau'))
+        ('Thang máy 1–2, 3–4', 'Đầu hai cánh, cửa quay vào phòng kín'),
+        ('Cầu thang chữ U', 'Trong phòng kín, sát tường ngoài'), ('Lớp học', '102–104 (Đông), 106–108 (Tây)'),
+        ('Một phòng kín', 'Sau đỉnh quạt, vào từ 2 hành lang, có cửa sau'))
 for i, (a_, b_) in enumerate(rows):
     add_svg(f'<text x="350" y="{YB + 60 + i * 19}" font-size="13.5" fill="#222">{a_}</text>')
     add_svg(f'<text x="540" y="{YB + 60 + i * 19}" font-size="13.5" fill="#222">{b_}</text>')

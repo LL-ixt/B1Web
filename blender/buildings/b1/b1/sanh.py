@@ -301,7 +301,7 @@ def build_sanh(parent, info):
 
     # --- tuong ben + khoi ben (hanh lang, lop hoc, thang may, cau thang) ---
     walls, joints, wing = MB('B1_SanhWalls'), MB('B1_SanhJoints'), MB('B1_SanhWings')
-    cores = MB('B1_SanhCores')
+    cores, wceil = MB('B1_SanhCores'), MB('B1_SanhWingCeiling')
     for k in (0, 1):
         p0, d = fan.lines[k]
         n_in = (p0 - fan.A).normalized()
@@ -320,16 +320,23 @@ def build_sanh(parent, info):
         for sa, sb in ((t_ai, OPEN_S[0]), (OPEN_S[1], s_end)):
             prism(joints, [pt(sa), pt(sb), pt(sb) + n_in * 0.012, pt(sa) + n_in * 0.012], 4.4, 4.425, 'B1_SanhJoint')
 
-        wing_floor(wing, cores, wing, fan, k, 1)
+        wing_floor(wing, cores, wceil, fan, k, 1)
     walls.build(coll)
     joints.build(coll)
     wing.build(coll)
     cores.build(coll)
 
-    # --- phong kin phia sau dinh quat: cua sau, cau thang chu U len tang 2 ---
+    # --- phong kin phia sau dinh quat: thang may quay cua vao, cau thang chu U len tang 2, cua sau ---
     rear = MB('B1_SanhRearRoom')
-    rear_floor(rear, rear, rear, fan, 1)
+    rear_floor(rear, rear, wceil, fan, 1)
     rear.build(coll)
+    c_r = fan.A - ((fan.lines[0][0] - fan.A).normalized() + (fan.lines[1][0] - fan.A).normalized()) * 5.5
+    ld = bpy.data.lights.new('B1_SanhRearLight', 'AREA')
+    ld.energy, ld.shape, ld.size = 400, 'SQUARE', 4
+    lo_ = bpy.data.objects.new(ld.name, ld)
+    lo_.location = (c_r.x, c_r.y, floor_zh(1)[1] - 0.3)
+    coll.objects.link(lo_)
+    wceil.build(coll)
 
     # --- hom le tan phia dinh quat: dam cua hom, hai khoi tuong, quay chu V ---
     rec = MB('B1_SanhReception')
@@ -428,4 +435,12 @@ def build_sanh(parent, info):
     cw.rotation_euler = (Vector((b_.x, b_.y, 1.7)) - cw.location).to_track_quat('-Z', 'Y').to_euler()
     coll.objects.link(cw)
     cam('Cam_SanhPlan', 0.0, 4.0, 62.0, 0.0, 4.0, 0.0, 30)
+    oe, ow = -(fan.lines[0][0] - fan.A).normalized(), -(fan.lines[1][0] - fan.A).normalized()
+    p, t = fan.A + oe * 7.0 + ow * 8.5, fan.A + oe * 3.5
+    cd = bpy.data.cameras.new('Cam_SanhRear')
+    cd.lens = 16
+    cr = bpy.data.objects.new(cd.name, cd)
+    cr.location = (p.x, p.y, 1.6)
+    cr.rotation_euler = (Vector((t.x, t.y, 1.6)) - cr.location).to_track_quat('-Z', 'Y').to_euler()
+    coll.objects.link(cr)
     return coll

@@ -34,6 +34,7 @@ for name in cams:
             lv = int(ob.name[9])
             ob.hide_render = plan_lv is not None and (lv > plan_lv or (lv == plan_lv and ob.name.endswith('Ceiling')))
     bpy.data.objects['B1_SanhCeiling'].hide_render = name == 'Cam_SanhPlan'
+    bpy.data.objects['B1_SanhWingCeiling'].hide_render = name == 'Cam_SanhPlan'
     scene.world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.3 if inside else 1.0
     scene.camera = bpy.data.objects[name]
     scene.render.filepath = os.path.join(out_dir, name + '.png')

@@ -81,72 +81,46 @@
 <line x1="0" y1="1296" x2="1500" y2="1296" stroke="#eef0f3" stroke-width="1"/>
 <polygon points="783.4,536.4 604.6,337.2 795.9,150.0 974.7,349.2" fill="#1f2d44" stroke="none" stroke-width="1" />
 <polygon points="783.4,536.4 609.9,343.2 795.5,161.6 968.9,354.8" fill="#eceef2" stroke="none" stroke-width="1" />
-<text x="789.6" y="343.2" font-size="17" text-anchor="middle" fill="#36445e" font-weight="700">Một phòng kín</text>
-<text x="789.6" y="362.6" font-size="13" text-anchor="middle" fill="#6a768d">(≈ 155 m²)</text>
-<polygon points="686.4,257.1 714.0,230.1 707.1,236.8 679.5,263.9" fill="#eceef2" stroke="none" stroke-width="1" />
-<path d="M 686.4,257.1 A 38.7 38.7 0 0 1 714.0,230.1" fill="none" stroke="#7a8aa5" stroke-width="1" stroke-dasharray="4 3"/>
-<line x1="663.3" y1="279.7" x2="692.5" y2="251.1" stroke="#2a6fbf" stroke-width="3"/>
-<text x="648.0" y="294.7" font-size="16" text-anchor="middle" fill="#2a6fbf" font-weight="700">Cửa sau</text>
+<text x="789.6" y="373.3" font-size="17" text-anchor="middle" fill="#36445e" font-weight="700">Một phòng kín</text>
+<text x="789.6" y="392.7" font-size="13" text-anchor="middle" fill="#6a768d">sảnh thang máy, cầu thang</text>
+<polygon points="676.9,353.5 639.6,311.9 741.0,212.7 778.4,254.3" fill="#fafafa" stroke="#8b93a3" stroke-width="1.2" />
+<line x1="683.9" y1="346.8" x2="646.5" y2="305.2" stroke="#9aa3b3" stroke-width="1"/>
+<line x1="690.8" y1="340.0" x2="653.4" y2="298.4" stroke="#9aa3b3" stroke-width="1"/>
+<line x1="697.7" y1="333.2" x2="660.3" y2="291.6" stroke="#9aa3b3" stroke-width="1"/>
+<line x1="704.6" y1="326.5" x2="667.3" y2="284.9" stroke="#9aa3b3" stroke-width="1"/>
+<line x1="711.5" y1="319.7" x2="674.2" y2="278.1" stroke="#9aa3b3" stroke-width="1"/>
+<line x1="718.4" y1="312.9" x2="681.1" y2="271.3" stroke="#9aa3b3" stroke-width="1"/>
+<line x1="725.4" y1="306.2" x2="688.0" y2="264.6" stroke="#9aa3b3" stroke-width="1"/>
+<line x1="732.3" y1="299.4" x2="694.9" y2="257.8" stroke="#9aa3b3" stroke-width="1"/>
+<line x1="739.2" y1="292.6" x2="701.8" y2="251.0" stroke="#9aa3b3" stroke-width="1"/>
+<line x1="746.1" y1="285.9" x2="708.8" y2="244.3" stroke="#9aa3b3" stroke-width="1"/>
+<line x1="753.0" y1="279.1" x2="715.7" y2="237.5" stroke="#9aa3b3" stroke-width="1"/>
+<line x1="658.3" y1="332.7" x2="741.3" y2="251.5" stroke="#1f2d44" stroke-width="2"/>
+<line x1="653.6" y1="317.8" x2="727.3" y2="245.7" stroke="#2a6fbf" stroke-width="1.5"/>
+<line x1="746.0" y1="266.4" x2="672.2" y2="338.6" stroke="#2a6fbf" stroke-width="1.5"/>
+<text x="755.2" y="325.0" font-size="13" text-anchor="middle" fill="#111" font-weight="700">Cầu thang chữ U</text>
+<text x="743.0" y="337.0" font-size="12" text-anchor="middle" fill="#6a768d">(lên sảnh tầng 2)</text>
+<polygon points="750.2,194.7 777.8,167.7 770.9,174.4 743.2,201.5" fill="#eceef2" stroke="none" stroke-width="1" />
+<path d="M 750.2,194.7 A 38.7 38.7 0 0 1 777.8,167.7" fill="none" stroke="#7a8aa5" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="727.1" y1="217.3" x2="756.3" y2="188.7" stroke="#2a6fbf" stroke-width="3"/>
+<text x="711.7" y="232.3" font-size="16" text-anchor="middle" fill="#2a6fbf" font-weight="700">Cửa sau</text>
 <polygon points="783.4,536.4 265.0,1001.8 86.2,802.6 604.6,337.2" fill="#1f2d44" stroke="none" stroke-width="1" />
 <polygon points="778.6,540.7 269.8,997.5 95.3,803.1 604.1,346.3" fill="#f6eedb" stroke="none" stroke-width="1" />
 <polygon points="735.5,492.7 226.7,949.5 223.9,946.3 732.6,489.5" fill="#1f2d44" stroke="none" stroke-width="1" />
-<polygon points="727.8,493.8 604.6,604.4 476.1,461.2 599.3,350.6" fill="#f4f5f7" stroke="#1f2d44" stroke-width="1.5" />
-<polygon points="682.2,541.2 656.6,564.1 653.1,560.3 678.7,537.3" fill="#f6eedb" stroke="none" stroke-width="1" />
-<polygon points="675.2,523.7 640.0,555.3 596.9,507.3 632.1,475.7" fill="#fafafa" stroke="#8b93a3" stroke-width="1.2" />
-<line x1="671.9" y1="520.0" x2="636.7" y2="551.6" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="668.6" y1="516.3" x2="633.4" y2="547.9" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="665.3" y1="512.6" x2="630.1" y2="544.2" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="661.9" y1="509.0" x2="626.8" y2="540.6" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="658.6" y1="505.3" x2="623.4" y2="536.9" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="655.3" y1="501.6" x2="620.1" y2="533.2" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="652.0" y1="497.9" x2="616.8" y2="529.5" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="648.7" y1="494.2" x2="613.5" y2="525.8" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="645.4" y1="490.5" x2="610.2" y2="522.1" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="642.1" y1="486.8" x2="606.9" y2="518.4" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="638.7" y1="483.1" x2="603.6" y2="514.7" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="635.4" y1="479.4" x2="600.2" y2="511.0" stroke="#9aa3b3" stroke-width="1"/>
-<polygon points="632.1,475.7 596.9,507.3 573.9,481.7 609.1,450.1" fill="#eceef2" stroke="#8b93a3" stroke-width="1.2" />
-<polygon points="676.9,435.5 632.1,475.7 609.1,450.1 653.9,409.9" fill="#fafafa" stroke="#8b93a3" stroke-width="1.2" />
-<line x1="673.5" y1="438.6" x2="650.5" y2="413.0" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="670.0" y1="441.7" x2="647.0" y2="416.1" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="666.6" y1="444.8" x2="643.6" y2="419.2" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="663.1" y1="447.9" x2="640.2" y2="422.3" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="659.7" y1="451.0" x2="636.7" y2="425.4" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="656.2" y1="454.1" x2="633.3" y2="428.5" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="652.8" y1="457.2" x2="629.8" y2="431.6" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="649.3" y1="460.3" x2="626.4" y2="434.7" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="645.9" y1="463.4" x2="622.9" y2="437.8" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="642.5" y1="466.4" x2="619.5" y2="440.9" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="639.0" y1="469.5" x2="616.0" y2="443.9" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="635.6" y1="472.6" x2="612.6" y2="447.0" stroke="#9aa3b3" stroke-width="1"/>
-<polygon points="596.9,507.3 552.1,547.5 529.1,521.9 573.9,481.7" fill="#fafafa" stroke="#8b93a3" stroke-width="1.2" />
-<line x1="593.5" y1="510.4" x2="570.5" y2="484.8" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="590.0" y1="513.5" x2="567.0" y2="487.9" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="586.6" y1="516.6" x2="563.6" y2="491.0" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="583.1" y1="519.7" x2="560.2" y2="494.1" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="579.7" y1="522.8" x2="556.7" y2="497.2" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="576.2" y1="525.9" x2="553.3" y2="500.3" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="572.8" y1="529.0" x2="549.8" y2="503.4" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="569.4" y1="532.1" x2="546.4" y2="506.5" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="565.9" y1="535.2" x2="542.9" y2="509.6" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="562.5" y1="538.3" x2="539.5" y2="512.7" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="559.0" y1="541.4" x2="536.0" y2="515.8" stroke="#9aa3b3" stroke-width="1"/>
-<line x1="555.6" y1="544.5" x2="532.6" y2="518.9" stroke="#9aa3b3" stroke-width="1"/>
-<text x="550.6" y="420.3" font-size="13" text-anchor="middle" fill="#111" font-weight="700" transform="rotate(-41.91587694875733 550.6 420.3)">Cầu thang</text>
-<text x="542.0" y="410.7" font-size="12" text-anchor="middle" fill="#111" transform="rotate(-41.91587694875733 542.0 410.7)">thẳng 2 hướng</text>
-<polygon points="601.4,607.3 539.0,663.3 410.5,520.1 472.9,464.1" fill="#e7e9ee" stroke="#1f2d44" stroke-width="1.5" />
-<polygon points="596.8,608.6 570.4,632.3 538.8,597.1 565.2,573.4" fill="#d9dce2" stroke="#8b93a3" stroke-width="1.2" />
-<line x1="596.8" y1="608.6" x2="538.8" y2="597.1" stroke="#8b93a3" stroke-width="1"/>
-<line x1="565.2" y1="573.4" x2="570.4" y2="632.3" stroke="#8b93a3" stroke-width="1"/>
-<polygon points="567.2,635.1 540.8,658.8 509.2,623.6 535.6,599.9" fill="#d9dce2" stroke="#8b93a3" stroke-width="1.2" />
-<line x1="567.2" y1="635.1" x2="509.2" y2="623.6" stroke="#8b93a3" stroke-width="1"/>
-<line x1="535.6" y1="599.9" x2="540.8" y2="658.8" stroke="#8b93a3" stroke-width="1"/>
-<polygon points="586.2,627.3 560.6,650.3 557.1,646.5 582.7,623.5" fill="#f6eedb" stroke="none" stroke-width="1" />
-<text x="484.4" y="539.7" font-size="14" text-anchor="middle" fill="#111" font-weight="700" transform="rotate(-41.91587694875733 484.4 539.7)">Thang máy 1–2</text>
-<polygon points="535.8,666.2 478.2,717.9 349.7,574.7 407.3,523.0" fill="#d6e8f7" stroke="#1f2d44" stroke-width="1.5" />
-<polygon points="520.6,686.2 499.8,704.9 496.4,701.1 517.2,682.4" fill="#f6eedb" stroke="none" stroke-width="1" />
-<line x1="518.9" y1="684.3" x2="501.3" y2="671.2" stroke="#3a78c2" stroke-width="2"/>
-<text x="442.8" y="620.4" font-size="14" text-anchor="middle" fill="#111" font-weight="700" transform="rotate(-41.91587694875733 442.8 620.4)">Lớp học 102</text>
+<polygon points="727.8,493.8 604.6,604.4 476.1,461.2 599.3,350.6" fill="#e7e9ee" stroke="#1f2d44" stroke-width="1.5" />
+<polygon points="719.2,484.2 684.0,515.8 652.4,480.6 687.6,449.0" fill="#d9dce2" stroke="#8b93a3" stroke-width="1.2" />
+<line x1="719.2" y1="484.2" x2="652.4" y2="480.6" stroke="#8b93a3" stroke-width="1"/>
+<line x1="687.6" y1="449.0" x2="684.0" y2="515.8" stroke="#8b93a3" stroke-width="1"/>
+<polygon points="721.2,466.5 715.8,471.4 700.0,453.8 705.4,448.9" fill="#f6eedb" stroke="none" stroke-width="1" />
+<polygon points="681.9,442.6 646.7,474.2 615.1,439.0 650.3,407.4" fill="#d9dce2" stroke="#8b93a3" stroke-width="1.2" />
+<line x1="681.9" y1="442.6" x2="615.1" y2="439.0" stroke="#8b93a3" stroke-width="1"/>
+<line x1="650.3" y1="407.4" x2="646.7" y2="474.2" stroke="#8b93a3" stroke-width="1"/>
+<polygon points="683.9,424.9 678.4,429.8 662.6,412.2 668.1,407.3" fill="#f6eedb" stroke="none" stroke-width="1" />
+<text x="611.1" y="511.9" font-size="13" text-anchor="middle" fill="#111" font-weight="700" transform="rotate(-41.91587694875733 611.1 511.9)">Thang máy 1–2</text>
+<polygon points="601.4,607.3 478.2,717.9 349.7,574.7 472.9,464.1" fill="#d6e8f7" stroke="#1f2d44" stroke-width="1.5" />
+<polygon points="553.4,656.8 532.6,675.4 529.2,671.6 549.9,652.9" fill="#f6eedb" stroke="none" stroke-width="1" />
+<line x1="551.7" y1="654.9" x2="534.1" y2="641.7" stroke="#3a78c2" stroke-width="2"/>
+<text x="475.6" y="591.0" font-size="14" text-anchor="middle" fill="#111" font-weight="700" transform="rotate(-41.91587694875733 475.6 591.0)">Lớp học 102</text>
 <polygon points="475.0,720.8 350.3,832.8 221.7,689.6 346.5,577.6" fill="#d6e8f7" stroke="#1f2d44" stroke-width="1.5" />
 <polygon points="426.2,771.0 405.4,789.6 402.0,785.8 422.8,767.1" fill="#f6eedb" stroke="none" stroke-width="1" />
 <line x1="424.5" y1="769.0" x2="406.9" y2="755.9" stroke="#3a78c2" stroke-width="2"/>
@@ -155,19 +129,21 @@
 <polygon points="299.0,885.1 278.2,903.8 274.8,900.0 295.6,881.3" fill="#f6eedb" stroke="none" stroke-width="1" />
 <line x1="297.3" y1="883.2" x2="279.7" y2="870.1" stroke="#3a78c2" stroke-width="2"/>
 <text x="221.2" y="819.4" font-size="14" text-anchor="middle" fill="#111" font-weight="700" transform="rotate(-41.91587694875733 221.2 819.4)">Lớp học 104</text>
+<polygon points="783.7,536.1 778.3,541.0 735.2,493.0 740.6,488.1" fill="#f6eedb" stroke="none" stroke-width="1" />
 <text x="294.0" y="931.0" font-size="12" text-anchor="middle" fill="#7a6a3a" transform="rotate(-41.91587694875733 294.0 931.0)">Hành lang</text>
 <polygon points="783.4,536.4 1222.5,985.1 1413.8,797.9 974.7,349.2" fill="#1f2d44" stroke="none" stroke-width="1" />
 <polygon points="787.9,541.0 1218.0,980.5 1404.7,797.8 974.6,358.3" fill="#f6eedb" stroke="none" stroke-width="1" />
 <polygon points="834.0,495.9 1264.1,935.4 1267.1,932.4 837.1,492.9" fill="#1f2d44" stroke="none" stroke-width="1" />
 <polygon points="841.6,497.5 945.3,603.5 1082.9,468.9 979.1,362.9" fill="#e7e9ee" stroke="#1f2d44" stroke-width="1.5" />
-<polygon points="846.1,499.1 893.5,547.5 927.3,514.4 879.9,466.0" fill="#d9dce2" stroke="#8b93a3" stroke-width="1.2" />
-<line x1="846.1" y1="499.1" x2="927.3" y2="514.4" stroke="#8b93a3" stroke-width="1"/>
-<line x1="879.9" y1="466.0" x2="893.5" y2="547.5" stroke="#8b93a3" stroke-width="1"/>
-<polygon points="896.5,550.5 943.9,599.0 977.7,565.9 930.3,517.5" fill="#d9dce2" stroke="#8b93a3" stroke-width="1.2" />
-<line x1="896.5" y1="550.5" x2="977.7" y2="565.9" stroke="#8b93a3" stroke-width="1"/>
-<line x1="930.3" y1="517.5" x2="943.9" y2="599.0" stroke="#8b93a3" stroke-width="1"/>
-<polygon points="878.0,541.5 902.1,566.1 905.8,562.5 881.7,537.9" fill="#f6eedb" stroke="none" stroke-width="1" />
-<text x="985.3" y="460.7" font-size="14" text-anchor="middle" fill="#111" font-weight="700" transform="rotate(45.6182666016703 985.3 460.7)">Thang máy 3–4</text>
+<polygon points="850.8,488.5 883.9,522.3 917.7,489.2 884.6,455.4" fill="#d9dce2" stroke="#8b93a3" stroke-width="1.2" />
+<line x1="850.8" y1="488.5" x2="917.7" y2="489.2" stroke="#8b93a3" stroke-width="1"/>
+<line x1="884.6" y1="455.4" x2="883.9" y2="522.3" stroke="#8b93a3" stroke-width="1"/>
+<polygon points="849.9,470.7 855.0,475.9 871.9,459.4 866.8,454.1" fill="#f6eedb" stroke="none" stroke-width="1" />
+<polygon points="890.7,449.4 923.8,483.2 957.6,450.1 924.6,416.3" fill="#d9dce2" stroke="#8b93a3" stroke-width="1.2" />
+<line x1="890.7" y1="449.4" x2="957.6" y2="450.1" stroke="#8b93a3" stroke-width="1"/>
+<line x1="924.6" y1="416.3" x2="923.8" y2="483.2" stroke="#8b93a3" stroke-width="1"/>
+<polygon points="889.9,431.6 895.0,436.8 911.9,420.3 906.8,415.0" fill="#f6eedb" stroke="none" stroke-width="1" />
+<text x="956.8" y="523.1" font-size="13" text-anchor="middle" fill="#111" font-weight="700" transform="rotate(45.6182666016703 956.8 523.1)">Thang máy 3–4</text>
 <polygon points="948.3,606.6 1052.1,712.6 1189.6,578.0 1085.9,472.0" fill="#d6e8f7" stroke="#1f2d44" stroke-width="1.5" />
 <polygon points="987.1,652.9 1006.6,672.9 1010.3,669.3 990.8,649.3" fill="#f6eedb" stroke="none" stroke-width="1" />
 <line x1="988.9" y1="651.1" x2="1007.3" y2="639.2" stroke="#3a78c2" stroke-width="2"/>
@@ -180,6 +156,7 @@
 <polygon points="1201.4,871.9 1220.9,891.9 1224.6,888.3 1205.0,868.3" fill="#f6eedb" stroke="none" stroke-width="1" />
 <line x1="1203.2" y1="870.1" x2="1221.6" y2="858.1" stroke="#3a78c2" stroke-width="2"/>
 <text x="1283.3" y="811.3" font-size="14" text-anchor="middle" fill="#111" font-weight="700" transform="rotate(45.6182666016703 1283.3 811.3)">Lớp học 108</text>
+<polygon points="783.1,536.1 788.2,541.3 834.3,496.2 829.2,491.0" fill="#f6eedb" stroke="none" stroke-width="1" />
 <text x="1198.2" y="912.6" font-size="12" text-anchor="middle" fill="#7a6a3a" transform="rotate(45.6182666016703 1198.2 912.6)">Hành lang</text>
 <text x="326.7" y="549.1" font-size="14" text-anchor="middle" fill="#36445e" font-weight="700">Khối cánh Đông</text>
 <text x="1214.2" y="554.0" font-size="14" text-anchor="middle" fill="#36445e" font-weight="700">Khối cánh Tây</text>
@@ -273,16 +250,14 @@
 <text x="540" y="1137.4054530358806" font-size="13.5" fill="#222">Hõm phía sau, tường logo HUST</text>
 <text x="350" y="1156.4054530358806" font-size="13.5" fill="#222">Ghế bê tông</text>
 <text x="540" y="1156.4054530358806" font-size="13.5" fill="#222">Ghế V trắng sát tường kính</text>
-<text x="350" y="1175.4054530358806" font-size="13.5" fill="#222">Thang máy 1–2</text>
-<text x="540" y="1175.4054530358806" font-size="13.5" fill="#222">Cánh Đông, cạnh hành lang</text>
-<text x="350" y="1194.4054530358806" font-size="13.5" fill="#222">Thang máy 3–4</text>
-<text x="540" y="1194.4054530358806" font-size="13.5" fill="#222">Cánh Tây, sát sảnh</text>
-<text x="350" y="1213.4054530358806" font-size="13.5" fill="#222">Cầu thang thẳng 2 hướng</text>
-<text x="540" y="1213.4054530358806" font-size="13.5" fill="#222">Cánh Đông, sát sảnh</text>
-<text x="350" y="1232.4054530358806" font-size="13.5" fill="#222">Lớp học</text>
-<text x="540" y="1232.4054530358806" font-size="13.5" fill="#222">102–104 (Đông), 106–108 (Tây)</text>
-<text x="350" y="1251.4054530358806" font-size="13.5" fill="#222">Một phòng kín</text>
-<text x="540" y="1251.4054530358806" font-size="13.5" fill="#222">Phía sau đỉnh quạt, có cửa sau</text>
+<text x="350" y="1175.4054530358806" font-size="13.5" fill="#222">Thang máy 1–2, 3–4</text>
+<text x="540" y="1175.4054530358806" font-size="13.5" fill="#222">Đầu hai cánh, cửa quay vào phòng kín</text>
+<text x="350" y="1194.4054530358806" font-size="13.5" fill="#222">Cầu thang chữ U</text>
+<text x="540" y="1194.4054530358806" font-size="13.5" fill="#222">Trong phòng kín, sát tường ngoài</text>
+<text x="350" y="1213.4054530358806" font-size="13.5" fill="#222">Lớp học</text>
+<text x="540" y="1213.4054530358806" font-size="13.5" fill="#222">102–104 (Đông), 106–108 (Tây)</text>
+<text x="350" y="1232.4054530358806" font-size="13.5" fill="#222">Một phòng kín</text>
+<text x="540" y="1232.4054530358806" font-size="13.5" fill="#222">Sau đỉnh quạt, vào từ 2 hành lang, có cửa sau</text>
 <rect x="910" y="1039.4054530358806" width="570" height="230" rx="8" fill="#f3f5f9" stroke="#d5dbe6"/>
 <text x="930" y="1071.4054530358806" font-size="19" font-weight="700" fill="#1f2d44">Chú giải</text>
 <g transform="translate(930,1109.4054530358806)"><rect x="0" y="-6" width="46" height="9" fill="#1f2d44"/></g>

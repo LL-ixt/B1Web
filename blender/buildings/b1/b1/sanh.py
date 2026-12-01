@@ -23,7 +23,7 @@ OPEN_S = (11.3, 14.5)   # doan lo sang hanh lang tren tuong ben (do dai tu p0)
 WING_LEN = {0: 32.4, 1: 29.2}   # chieu dai khoi ben (m): k=0 canh dong, k=1 canh tay
 WING_W, CORR, WH = 12.45, 3.0, 4.5
 # (loai, s0, s1) tung gian cua hai khoi, tu phia dinh quat ra
-BAYS = {0: [('stair', 0.6, 8.3), ('lift', 8.5, 12.4), ('room', 12.6, 16.2), ('room', 16.4, 24.2), ('room', 24.4, 32.1)],
+BAYS = {0: [('lift', 0.6, 8.3), ('room', 8.5, 16.2), ('room', 16.4, 24.2), ('room', 24.4, 32.1)],
         1: [('lift', 0.6, 7.5), ('room', 7.7, 14.6), ('room', 14.8, 21.7), ('room', 21.9, 28.9)]}
 
 
@@ -39,6 +39,10 @@ def make_sanh_materials():
     principled('B1_SanhDeskTop', (0.03, 0.03, 0.035), 0.3)
     principled('B1_SanhBand', (0.40, 0.41, 0.43), 0.35, 0.7)
     principled('B1_SanhPlant', (0.05, 0.22, 0.06), 0.8)
+    principled('B1_Marble', (0.86, 0.85, 0.82), 0.15, coat=0.5)
+    principled('B1_LiftBrown', (0.30, 0.11, 0.07), 0.3)
+    principled('B1_TileGrey', (0.46, 0.48, 0.51), 0.25)
+    principled('B1_TileCream', (0.78, 0.72, 0.60), 0.25)
 
 
 class Frame:
@@ -80,6 +84,184 @@ def _intersect(p, dp, q, dq):
     den = dp.x * (-dq.y) - dp.y * (-dq.x)
     t = ((q.x - p.x) * (-dq.y) - (q.y - p.y) * (-dq.x)) / den
     return p + dp * t
+
+
+LIFT_S = (0.6, 2.8)                      # gieng thang may (doc khoi, tinh tu dau giap sanh sau)
+LIFT_Q = ((0.6, 2.8), (3.2, 5.4))        # hai buong, tinh tu tuong hanh lang (q0)
+CLAD = {2: 'B1_Marble', 3: 'B1_LiftBrown'}
+TILE = {2: 'B1_TileGrey', 3: 'B1_TileCream'}
+STAIR_U, STAIR_V = (WING_W - 2.9, WING_W - 0.3), (2.0, 8.6)   # cau thang chu U trong sanh sau (sat tuong ngoai)
+
+
+def floor_zh(lv):
+    """Mat san va chieu cao thong thuy tang lv (tran day 0.15 m, mat tren = san tang tren, khop san hoi truong)."""
+    z0 = level_top(lv - 1)
+    return z0, level_top(lv) - z0 - 0.15
+
+
+def wing_floor(wing, cores, ceil, fan, k, lv):
+    """Mot tang cua khoi ben k (0 dong, 1 tay). Gian dau la thang may, cua quay ra sanh sau."""
+    z0, h = floor_zh(lv)
+    p0, d = fan.lines[k]
+    n_in = (p0 - fan.A).normalized()
+    L, O = WING_LEN[k], -n_in
+    q3 = lambda s_, q_: p0 + d * s_ + O * (T + q_)
+    quad = lambda sa, sb, qa, qb: [q3(sa, qa), q3(sb, qa), q3(sb, qb), q3(sa, qb)]
+    zt = z0 + h
+    q0, q1 = CORR + 0.2, WING_W - 0.3
+    if lv == 1:
+        prism(wing, quad(0.3, L - 0.3, 0, WING_W), -0.3, 0.0, 'B1_SanhFloor')
+    else:
+        prism(wing, quad(0.0, L - 0.3, 0, CORR), z0, z0 + 0.01, TILE[lv])
+    prism(wing, quad(0.0, L, WING_W - 0.3, WING_W), z0, zt + 0.15, 'B1_SanhWall')       # tuong ngoai
+    prism(wing, quad(L - 0.3, L, 0, WING_W), z0, zt + 0.15, 'B1_SanhWall')              # dau hoi
+    # tuong giap sanh sau: dau hanh lang de trong, hai cua thang may
+    doors = [q0 + (a + b) / 2 for a, b in LIFT_Q]
+    qq = [CORR] + [x for m in doors for x in (m - 0.55, m + 0.55)] + [WING_W]
+    for qa, qb in zip(qq[::2], qq[1::2]):
+        prism(wing, quad(0.0, 0.3, qa, qb), z0, zt + 0.15, 'B1_SanhWall')
+    for m in doors:
+        prism(wing, quad(0.0, 0.3, m - 0.55, m + 0.55), z0 + 2.2, zt + 0.15, 'B1_SanhWall')
+        prism(cores, quad(0.25, 0.3, m - 0.55, m + 0.55), z0, z0 + 2.2, 'B1_Steel')
+    if lv in CLAD:                                                                      # op quanh cua thang may
+        qa, qb = q0 + LIFT_Q[0][0] - 0.3, q0 + LIFT_Q[1][1] + 0.3
+        cut = [qa] + [x for m in doors for x in (m - 0.55, m + 0.55)] + [qb]
+        for c0, c1 in zip(cut[::2], cut[1::2]):
+            prism(cores, quad(-0.06, 0.0, c0, c1), z0, z0 + 2.7, CLAD[lv])
+        for m in doors:
+            prism(cores, quad(-0.06, 0.0, m - 0.55, m + 0.55), z0 + 2.2, z0 + 2.7, CLAD[lv])
+    prev = 0.3
+    for kind, s0, s1 in BAYS[k]:
+        sm = (s0 + s1) / 2
+        prism(wing, quad(s1, s1 + 0.2, q0, q1), z0, zt + 0.15, 'B1_SanhWall')              # vach giua cac gian
+        prism(ceil, quad(s0, s1, 0, q1 + 0.3), zt, zt + 0.15, 'B1_SanhCeiling')
+        if kind == 'room':
+            for sa, sb, za, zb in ((prev, sm - 0.65, z0, zt), (sm - 0.65, sm + 0.65, z0 + 2.2, zt)):
+                prism(wing, quad(sa, sb, CORR, CORR + 0.2), za, zb, 'B1_SanhWall')
+            prev = sm + 0.65
+        else:
+            prism(wing, quad(prev, s1, CORR, CORR + 0.2), z0, zt, 'B1_SanhWall')
+            prev = s1
+            for a, b in LIFT_Q:
+                prism(cores, quad(LIFT_S[0], LIFT_S[1], q0 + a, q0 + b), z0, zt, 'B1_SanhWall')
+    prism(wing, quad(prev, L - 0.3, CORR, CORR + 0.2), z0, zt, 'B1_SanhWall')
+    prism(ceil, quad(0.3, L - 0.3, 0, CORR), zt, zt + 0.15, 'B1_SanhCeiling')
+
+
+def rear_floor(mb, stair, ceil, fan, lv):
+    """O vuong sau dinh quat: tang 1 la phong kin (cua sau), tang 2-3 la sanh thang may.
+    Cau thang chu U sat tuong ngoai noi cac tang."""
+    z0, h = floor_zh(lv)
+    zt = z0 + h
+    oe, ow = -(fan.lines[0][0] - fan.A).normalized(), -(fan.lines[1][0] - fan.A).normalized()
+    sq = lambda u, v: fan.A + oe * u + ow * v
+    rect = lambda u0, u1, v0, v1: [sq(u0, v0), sq(u1, v0), sq(u1, v1), sq(u0, v1)]
+    (ua, ub), (va, vb) = STAIR_U, STAIR_V
+    if lv == 1:
+        prism(mb, rect(0, WING_W, 0, WING_W), -0.3, 0.0, 'B1_SanhFloor')
+    else:
+        for r in (rect(0, ua, 0, WING_W), rect(ua, WING_W, 0, va), rect(ua, WING_W, vb, WING_W)):
+            prism(mb, r, z0, z0 + 0.01, TILE[lv])
+    if lv < 3:                                                                          # tran chua gieng thang
+        for r in (rect(0, ua, 0, WING_W), rect(ua, WING_W, 0, va), rect(ua, WING_W, vb, WING_W)):
+            prism(ceil, r, zt, zt + 0.15, 'B1_SanhCeiling')
+    else:
+        prism(ceil, rect(0, WING_W, 0, WING_W), zt, zt + 0.15, 'B1_SanhCeiling')
+    W_ = WING_W
+    if lv == 1:                                                                         # cua sau o cuoi ngach
+        dv = (W_ - 0.3 + vb) / 2
+        for v0, v1 in ((0, dv - 0.9), (dv + 0.9, W_)):
+            prism(mb, rect(W_ - 0.3, W_, v0, v1), z0, zt + 0.15, 'B1_SanhWall')
+        prism(mb, rect(W_ - 0.3, W_, dv - 0.9, dv + 0.9), z0 + 2.2, zt + 0.15, 'B1_SanhWall')
+        prism(mb, rect(W_ - 0.05, W_, dv - 0.9, dv + 0.9), z0, z0 + 2.2, 'B1_Steel')
+        prism(mb, rect(0, W_, W_ - 0.3, W_), z0, zt + 0.15, 'B1_SanhWall')
+    else:                                                                               # cua so cuoi ngach
+        prism(mb, rect(W_ - 0.3, W_, 0, W_), z0, zt + 0.15, 'B1_SanhWall')
+        for u0, u1, za, zb in ((0, ua + 0.3, z0, zt + 0.15), (ub - 0.1, W_, z0, zt + 0.15),
+                               (ua + 0.3, ub - 0.1, z0, z0 + 0.9), (ua + 0.3, ub - 0.1, z0 + 2.6, zt + 0.15)):
+            prism(mb, rect(u0, u1, W_ - 0.3, W_), za, zb, 'B1_SanhWall')
+        prism(mb, rect(ua + 0.3, ub - 0.1, W_ - 0.17, W_ - 0.13), z0 + 0.9, z0 + 2.6, 'B1_GlassDark')
+    if lv < 3:                                                                          # ve 1 sat tuong, chieu nghi, ve 2 quay ve
+        um, n, half = (ua + ub) / 2, 12, (h + 0.15) / 2
+        run = vb - 1.2 - va
+        for i in range(n):
+            v0, v1 = va + run * i / n, va + run * (i + 1) / n
+            prism(stair, rect(um + 0.05, ub, v0, v1), z0, z0 + half * (i + 1) / n, 'B1_SanhConcrete')
+            w0, w1 = vb - 1.2 - run * (i + 1) / n, vb - 1.2 - run * i / n
+            prism(stair, rect(ua, um - 0.05, w0, w1), z0 + half, z0 + half + half * (i + 1) / n, 'B1_SanhConcrete')
+        prism(stair, rect(ua, ub, vb - 1.2, vb), z0, z0 + half, 'B1_SanhConcrete')
+        prism(stair, rect(um - 0.05, um + 0.05, va, vb - 1.2), z0, z0 + 2 * half + 0.9, 'B1_SanhWall')   # vach giua hai ve
+
+
+def build_classrooms(parent, info):
+    """Tang 2, 3: sanh thang may o o vuong sau dinh quat (hinh quat la thong tang sanh tang 1),
+    hai khoi ben voi hanh lang va lop hoc. Bo cuc theo docs/plans/b1_tang2.svg."""
+    fan = Fan(info[ENTRANCE_PART]['pts'])
+    fr = Frame(fan)
+    coll = collection(parent, 'B1_LopHoc')
+    oe, ow = -(fan.lines[0][0] - fan.A).normalized(), -(fan.lines[1][0] - fan.A).normalized()
+    sq = lambda u, v: fan.A + oe * u + ow * v
+    for lv in (2, 3):
+        z0, h = floor_zh(lv)
+        wing, cores, ceil = MB(f'B1_LopHoc{lv}_Wings'), MB(f'B1_LopHoc{lv}_Cores'), MB(f'B1_LopHoc{lv}_Ceiling')
+        for k in (0, 1):
+            wing_floor(wing, cores, ceil, fan, k, lv)
+        rear_floor(wing, cores, ceil, fan, lv)
+        ld = bpy.data.lights.new(f'B1_LopHoc{lv}_LightSanh', 'AREA')
+        ld.energy, ld.shape, ld.size = 400, 'SQUARE', 4
+        lo_ = bpy.data.objects.new(ld.name, ld)
+        lo_.location = (sq(5.5, 5.5).x, sq(5.5, 5.5).y, z0 + h - 0.3)
+        coll.objects.link(lo_)
+        for mb in (wing, cores, ceil):
+            mb.build(coll)
+        for k in (0, 1):
+            p0, d = fan.lines[k]
+            n_in = (p0 - fan.A).normalized()
+            for s_ in (6.0, 14.0, 22.0):
+                p = p0 + d * s_ - n_in * (T + 1.5)
+                ld = bpy.data.lights.new(f'B1_LopHoc{lv}_Light{k}_{int(s_)}', 'AREA')
+                ld.energy, ld.shape, ld.size = 120, 'SQUARE', 2
+                lo_ = bpy.data.objects.new(ld.name, ld)
+                lo_.location = (p.x, p.y, z0 + h - 0.3)
+                coll.objects.link(lo_)
+
+        cd = bpy.data.cameras.new(f'Cam_LopHoc{lv}Plan')
+        cd.lens = 30
+        ob = bpy.data.objects.new(cd.name, cd)
+        p = fr.w(0.0, 4.0)
+        ob.location = (p.x, p.y, 62.0)
+        ob.rotation_euler = (Vector((p.x, p.y, 0.0)) - ob.location).to_track_quat('-Z', 'Y').to_euler()
+        coll.objects.link(ob)
+    p_c, d_c = fan.lines[0]
+    n_c = (p_c - fan.A).normalized()
+    a_, b_ = p_c + d_c * 2.0 - n_c * (T + 1.5), p_c + d_c * 26.0 - n_c * (T + 1.5)
+    z = level_top(1) + 0.15 + 1.6
+    cd = bpy.data.cameras.new('Cam_LopHoc2Wing')
+    cd.lens = 17
+    cw = bpy.data.objects.new(cd.name, cd)
+    cw.location = (a_.x, a_.y, z)
+    cw.rotation_euler = (Vector((b_.x, b_.y, z + 0.1)) - cw.location).to_track_quat('-Z', 'Y').to_euler()
+    coll.objects.link(cw)
+    z = floor_zh(2)[0] + 1.6
+    cd = bpy.data.cameras.new('Cam_LopHoc2Sanh')
+    cd.lens = 16
+    cs = bpy.data.objects.new(cd.name, cd)
+    p, t = sq(7.0, 8.5), sq(3.5, 0.0)
+    cs.location = (p.x, p.y, z)
+    cs.rotation_euler = (Vector((t.x, t.y, z)) - cs.location).to_track_quat('-Z', 'Y').to_euler()
+    coll.objects.link(cs)
+    z = floor_zh(3)[0] + 1.6                                      # hanh lang tang 3, nhin cua vao hoi truong
+    p_c, d_c = fan.lines[0]
+    n_c = (p_c - fan.A).normalized()
+    door = fan.edge_pt(0, fan.R_CUT + 1.55)
+    p, t = door + d_c * 5.0 - n_c * (T + 2.4), door - n_c * T
+    cd = bpy.data.cameras.new('Cam_LopHoc3Door')
+    cd.lens = 18
+    cs = bpy.data.objects.new(cd.name, cd)
+    cs.location = (p.x, p.y, z)
+    cs.rotation_euler = (Vector((t.x, t.y, z - 0.3)) - cs.location).to_track_quat('-Z', 'Y').to_euler()
+    coll.objects.link(cs)
+    return coll
 
 
 def build_sanh(parent, info):
@@ -138,76 +320,15 @@ def build_sanh(parent, info):
         for sa, sb in ((t_ai, OPEN_S[0]), (OPEN_S[1], s_end)):
             prism(joints, [pt(sa), pt(sb), pt(sb) + n_in * 0.012, pt(sa) + n_in * 0.012], 4.4, 4.425, 'B1_SanhJoint')
 
-        L, O = WING_LEN[k], -n_in
-        q3 = lambda s_, q_: p0 + d * s_ + O * (T + q_)
-        quad = lambda sa, sb, qa, qb: [q3(sa, qa), q3(sb, qa), q3(sb, qb), q3(sa, qb)]
-        prism(wing, quad(0.3, L - 0.3, 0, WING_W), -0.3, 0.0, 'B1_SanhFloor')
-        prism(wing, quad(0.0, L, WING_W - 0.3, WING_W), 0.0, WH + 0.15, 'B1_SanhWall')       # tuong ngoai
-        for sa, sb in ((0, 0.3), (L - 0.3, L)):
-            prism(wing, quad(sa, sb, 0, WING_W), 0.0, WH + 0.15, 'B1_SanhWall')
-        q0, q1 = CORR + 0.2, WING_W - 0.3
-        prev = 0.3
-        for kind, s0, s1 in BAYS[k]:
-            sm = (s0 + s1) / 2
-            prism(wing, quad(s1, s1 + 0.2, q0, q1), 0.0, WH + 0.15, 'B1_SanhWall')              # vach giua cac gian
-            if kind != 'stair':
-                prism(wing, quad(s0, s1, 0, q1 + 0.3), WH, WH + 0.15, 'B1_SanhCeiling')       # tran (cau thang thong tang)
-            if kind == 'room':
-                halfdoor = 0.65
-            elif kind == 'lift':
-                halfdoor = 0.0
-            else:
-                halfdoor = 0.8
-            if halfdoor:
-                for sa, sb, z0_, z1_ in ((prev, sm - halfdoor, 0.0, WH), (sm - halfdoor, sm + halfdoor, 2.2, WH)):
-                    prism(wing, quad(sa, sb, CORR, CORR + 0.2), z0_, z1_, 'B1_SanhWall')
-                prev = sm + halfdoor
-            else:
-                prism(wing, quad(prev, s1, CORR, CORR + 0.2), 0.0, WH, 'B1_SanhWall')
-                prev = s1
-            if kind == 'lift':
-                for a1, a2 in ((s0 + 0.2, sm - 0.1), (sm + 0.1, s1 - 0.2)):
-                    prism(cores, quad(a1, a2, q0 + 0.1, q0 + 2.3), 0.0, WH, 'B1_SanhWall')
-                    mid = (a1 + a2) / 2
-                    prism(cores, quad(mid - 0.55, mid + 0.55, CORR - 0.03, CORR), 0.0, 2.2, 'B1_Steel')
-            elif kind == 'stair':
-                n = 13
-                rise = 2.25 / n
-                qa, ql = q0 + 0.6, q0 + 3.6
-                for i in range(n):
-                    qs0, qs1 = qa + (ql - qa) * i / n, qa + (ql - qa) * (i + 1) / n
-                    prism(cores, quad(sm - 1.1, sm + 1.1, qs0, qs1), 0.0, rise * (i + 1), 'B1_SanhConcrete')
-                    for sg in (-1, 1):
-                        a0, a1 = sm + sg * (1.1 + 2.8 * i / n), sm + sg * (1.1 + 2.8 * (i + 1) / n)
-                        prism(cores, quad(min(a0, a1), max(a0, a1), ql, ql + 1.6), 0.0, 2.25 + rise * (i + 1), 'B1_SanhConcrete')
-                prism(cores, quad(sm - 1.1, sm + 1.1, ql, ql + 1.6), 0.0, 2.25, 'B1_SanhConcrete')
-        prism(wing, quad(prev, L - 0.3, CORR, CORR + 0.2), 0.0, WH, 'B1_SanhWall')
-        prism(wing, quad(0.3, L - 0.3, 0, CORR), WH, WH + 0.15, 'B1_SanhCeiling')
+        wing_floor(wing, cores, wing, fan, k, 1)
     walls.build(coll)
     joints.build(coll)
     wing.build(coll)
     cores.build(coll)
 
-    # --- phong kin phia sau dinh quat (hinh vuong 12.45 m ap hai khoi), cua sau o canh phia dong ---
-    oe, ow = -(fan.lines[0][0] - fan.A).normalized(), -(fan.lines[1][0] - fan.A).normalized()
-    a0 = fan.A
-    sq = [a0, a0 + oe * WING_W, a0 + (oe + ow) * WING_W, a0 + ow * WING_W]
+    # --- phong kin phia sau dinh quat: cua sau, cau thang chu U len tang 2 ---
     rear = MB('B1_SanhRearRoom')
-    prism(rear, sq, -0.3, 0.0, 'B1_SanhFloor')
-    prism(rear, sq, WH, WH + 0.15, 'B1_SanhCeiling')
-    ue = (sq[2] - sq[1]).normalized()
-    m = sq[1] + ue * WING_W * 0.5
-    door = (m - ue * 0.9, m + ue * 0.9)
-    for pa, pb in ((sq[1], door[0]), (door[1], sq[2])):
-        prism(rear, [pa, pb, pb + ow * 0.3, pa + ow * 0.3], 0.0, WH + 0.15, 'B1_SanhWall')
-    prism(rear, [door[0], door[1], door[1] + ow * 0.3, door[0] + ow * 0.3], 2.2, WH + 0.15, 'B1_SanhWall')
-    prism(rear, [door[0], door[1], door[1] + ow * 0.05, door[0] + ow * 0.05], 0.0, 2.2, 'B1_Steel')   # canh cua sau
-    for pa, pb in ((sq[0], sq[1]), (sq[2], sq[3]), (sq[3], sq[0])):
-        n_ = (pb - pa)
-        nrm = Vector((n_.y, -n_.x)).normalized()
-        if nrm.dot(sq[0] + (oe + ow) * WING_W * 0.5 - pa) > 0:
-            nrm = -nrm
-        prism(rear, [pa, pb, pb + nrm * 0.3, pa + nrm * 0.3], 0.0, WH + 0.15, 'B1_SanhWall')
+    rear_floor(rear, rear, rear, fan, 1)
     rear.build(coll)
 
     # --- hom le tan phia dinh quat: dam cua hom, hai khoi tuong, quay chu V ---

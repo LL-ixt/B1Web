@@ -21,13 +21,18 @@ scene = bpy.context.scene
 out_dir = os.path.join(BLENDER_DIR, 'renders')
 os.makedirs(out_dir, exist_ok=True)
 for name in cams:
-    inside = name.startswith(('Cam_Aud', 'Cam_Sanh'))   # interior shots: hide the exterior shell
-    keep = ('B1_Sanh', 'B1_Auditorium')
+    inside = name.startswith(('Cam_Aud', 'Cam_Sanh', 'Cam_LopHoc'))   # interior shots: hide the exterior shell
+    keep = ('B1_Sanh', 'B1_Auditorium', 'B1_LopHoc')
     for ch in bpy.data.collections['B1_Building'].children:
         ch.hide_render = inside and ch.name not in keep
     bpy.data.collections['B1_Context'].hide_render = inside
-    bpy.data.collections['B1_Auditorium'].hide_render = name == 'Cam_SanhPlan'
-    bpy.data.objects['B1_AudCeiling'].hide_render = name == 'Cam_AudPlan'
+    plan_lv = {'Cam_SanhPlan': 1, 'Cam_LopHoc2Plan': 2, 'Cam_LopHoc3Plan': 3}.get(name)
+    bpy.data.collections['B1_Auditorium'].hide_render = plan_lv in (1, 2)
+    bpy.data.objects['B1_AudCeiling'].hide_render = name in ('Cam_AudPlan', 'Cam_LopHoc3Plan')
+    for ob in bpy.data.collections['B1_LopHoc'].objects:   # plan of floor n: hide floors above and its ceiling
+        if ob.name.startswith('B1_LopHoc'):
+            lv = int(ob.name[9])
+            ob.hide_render = plan_lv is not None and (lv > plan_lv or (lv == plan_lv and ob.name.endswith('Ceiling')))
     bpy.data.objects['B1_SanhCeiling'].hide_render = name == 'Cam_SanhPlan'
     scene.world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.3 if inside else 1.0
     scene.camera = bpy.data.objects[name]

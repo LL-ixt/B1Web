@@ -51,6 +51,7 @@ def make_auditorium_materials():
     principled('B1_AudSpeaker', (0.02, 0.02, 0.025), 0.6)
     principled('B1_AudScreen', (0.92, 0.92, 0.94), 0.5, emission=((0.9, 0.92, 0.95), 0.6))
     principled('B1_AudDoor', (0.40, 0.22, 0.10), 0.5)
+    principled('B1_AudDoorWhite', (0.88, 0.88, 0.86), 0.4)
     principled('B1_AudRail', (0.55, 0.56, 0.58), 0.3, 1.0)
 
 
@@ -138,6 +139,8 @@ def build_auditorium(root, info):
         r0 = R_ROW0 + i * ROW_T
         prism(shell, fan.ring(r0, min(r0 + ROW_T, fan.R_IN)), z0, z0 + FLOOR0 + i * ORCH_RISE, 'B1_AudFloor')
     # walls (all outline edges), wood lower / cream upper, plus vertical battens
+    # side walls get the door openings to the floor-3 corridors (doors next to the stage)
+    door_pts = [(fan.edge_pt(ed, fan.R_CUT + 1.0), fan.edge_pt(ed, fan.R_CUT + 2.1)) for ed in (0, 1)]
     n_edges = len(outline)
     for i in range(n_edges):
         a, b = outline[i], outline[(i + 1) % n_edges]
@@ -147,12 +150,26 @@ def build_auditorium(root, info):
         nrm = Vector((e.y, -e.x)).normalized()
         if nrm.dot(a - cen) < 0:
             nrm = -nrm
-        prism(shell, [a, b, b + nrm * WALL_T, a + nrm * WALL_T], z0, ztop, 'B1_AudWall')
-        prism(shell, [a, b, b - nrm * 0.06, a - nrm * 0.06], z0, z0 + 4.6, 'B1_AudWood')
         length = e.length
         u = e / length
+        gap = None
+        for da, db in door_pts:
+            ta, tb = (da - a).dot(u), (db - a).dot(u)
+            if abs((da - a).cross(u)) < 0.05 and 0 < min(ta, tb) and max(ta, tb) < length:
+                gap = (min(ta, tb), max(ta, tb))
+        spans = [(0.0, length)] if gap is None else [(0.0, gap[0]), (gap[1], length)]
+        for t0, t1 in spans:
+            pa, pb = a + u * t0, a + u * t1
+            prism(shell, [pa, pb, pb + nrm * WALL_T, pa + nrm * WALL_T], z0, ztop, 'B1_AudWall')
+            prism(shell, [pa, pb, pb - nrm * 0.06, pa - nrm * 0.06], z0, z0 + 4.6, 'B1_AudWood')
+        if gap:
+            pa, pb = a + u * gap[0], a + u * gap[1]
+            prism(shell, [pa, pb, pb + nrm * WALL_T, pa + nrm * WALL_T], z0 + 2.1, ztop, 'B1_AudWall')
+            prism(shell, [pa, pb, pb - nrm * 0.06, pa - nrm * 0.06], z0 + 2.1, z0 + 4.6, 'B1_AudWood')
         for k in range(int(length / 0.9)):
             s = 0.45 + k * 0.9
+            if gap and gap[0] - 0.1 < s < gap[1] + 0.05:
+                continue
             prism(shell, [a + u * s, a + u * (s + 0.05), a + u * (s + 0.05) - nrm * 0.11, a + u * s - nrm * 0.11],
                   z0, z0 + 4.6, 'B1_AudWood')
     shell.build(coll)
@@ -201,11 +218,17 @@ def build_auditorium(root, info):
         nin = Vector((-(b - a).y, (b - a).x)).normalized()
         if nin.dot(inw) < 0:
             nin = -nin
-        prism(front, [a, b, b + nin * 0.1, a + nin * 0.1], z0, z0 + 2.1, 'B1_AudFrame')
         u = (b - a) / (b - a).length
-        for s0, s1 in ((0.08, 0.52), (0.58, 1.02)):     # two glazed leaves
-            prism(front, [a + u * s0, a + u * s1, a + u * s1 + nin * 0.13, a + u * s0 + nin * 0.13],
-                  z0 + 0.1, z0 + 2.0, 'B1_AudGlass')
+        mid = -nin * (WALL_T / 2)                       # cua nhua trang 2 canh giua be day tuong (anh tang 3)
+        dpr = lambda s0, s1, t, za, zb, mat: prism(front, [a + u * s0 + mid - nin * t, a + u * s1 + mid - nin * t,
+                                                           a + u * s1 + mid + nin * t, a + u * s0 + mid + nin * t], za, zb, mat)
+        L_ = (b - a).length
+        for s0, s1 in ((0.0, 0.06), (L_ - 0.06, L_)):
+            dpr(s0, s1, WALL_T / 2, z0, z0 + 2.1, 'B1_AudDoorWhite')
+        dpr(0.0, L_, WALL_T / 2, z0 + 2.04, z0 + 2.1, 'B1_AudDoorWhite')
+        for s0, s1 in ((0.06, L_ / 2 - 0.01), (L_ / 2 + 0.01, L_ - 0.06)):     # hai canh: panel duoi, kinh tren
+            dpr(s0, s1, 0.03, z0, z0 + 2.04, 'B1_AudDoorWhite')
+            dpr(s0 + 0.08, s1 - 0.08, 0.04, z0 + 0.95, z0 + 1.94, 'B1_AudGlass')
         c = (a + b) / 2
         prism(front, [c - u * 0.3, c + u * 0.3, c + u * 0.3 + nin * 0.12, c - u * 0.3 + nin * 0.12],
               z0 + 2.25, z0 + 2.45, 'B1_AudSign')                           # EXIT sign
